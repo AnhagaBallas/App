@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Винтажный хип-хоп</title></head>
+<body>
+  <h1>Винтажный хип-хоп: каталог пластинок</h1>
+
+  <form action="/" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Поиск по названию или исполнителю">
+    <button type="submit">Найти</button>
+    {% if q %}<a href="/">Сбросить</a>{% endif %}
+  </form>
+
+  <p><a href="/records/new">+ Добавить пластинку</a></p>
+
+  <p>
+    {% if q %}
+      По запросу «{{ q }}» найдено {{ records|length }} из {{ total }}
+    {% else %}
+      Всего в каталоге: {{ total }}
+    {% endif %}
+  </p>
+
+  {% if records %}
+  <table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Исполнитель</th><th>Пластинка</th><th>Год</th>
+        <th>Состояние</th><th>Цена</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td>{{ r.artist }}</td>
+        <td>{{ r.title }}</td>
+        <td>{{ r.year }}</td>
+        <td>{{ r.condition }}</td>
+        <td>{{ r.price }} ₽</td>
+        <td>
+          <a href="/records/{{ r.id }}/edit">Изменить</a>
+          <form action="/records/{{ r.id }}/delete" method="post" style="display:inline"
+                onsubmit="return confirm('Удалить пластинку?')">
+            <button type="submit">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Ничего не найдено. <a href="/records/new">Добавить пластинку?</a></p>
+  {% endif %}
+</body>
+</html>
