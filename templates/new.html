@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Новая пластинка</title></head>
+<body>
+  <h1>Добавить пластинку</h1>
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+
+  <form action="/records/new" method="post">
+    <p>Исполнитель<br>
+      <input type="text" name="artist" value="{{ record.get('artist', '') }}" autofocus></p>
+
+    <p>Название<br>
+      <input type="text" name="title" value="{{ record.get('title', '') }}"></p>
+
+    <p>Год выпуска<br>
+      <input type="number" name="year" min="1970" max="1999"
+             value="{{ record.get('year', '') }}"></p>
+
+    <p>Состояние конверта и винила<br>
+      <select name="condition">
+        {% for c in conditions %}
+          <option value="{{ c }}" {% if record.get('condition') == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select></p>
+
+    <p>Цена, ₽<br>
+      <input type="number" name="price" min="1" value="{{ record.get('price', '') }}"></p>
+
+    <button type="submit">Сохранить</button>
+    <a href="/">Отмена</a>
+  </form>
+</body>
+</html>
